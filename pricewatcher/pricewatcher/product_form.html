@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Cadastrar Produto</h2>
+
+<form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Salvar</button>
+</form>
+
+<a href="{% url 'product_list' %}">Voltar</a>
+{% endblock %}

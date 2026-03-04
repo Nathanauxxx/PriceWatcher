@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ product.name }}</h2>
+
+<p><strong>Preço alvo:</strong> R$ {{ product.target_price }}</p>
+
+<h3>Histórico de Preços</h3>
+
+<ul class="history">
+    {% for item in history %}
+        <li>
+            R$ {{ item.price }} - {{ item.checked_at|date:"d/m/Y H:i" }}
+        </li>
+    {% empty %}
+        <li>Nenhum registro ainda.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'product_list' %}">Voltar</a>
+{% endblock %}

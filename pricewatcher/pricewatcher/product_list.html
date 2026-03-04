@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Produtos Monitorados</h2>
+
+<a class="btn" href="{% url 'product_create' %}">+ Novo Produto</a>
+
+<ul class="product-list">
+    {% for product in products %}
+        <li>
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }}
+            </a>
+            <span class="target">Alvo: R$ {{ product.target_price }}</span>
+        </li>
+    {% empty %}
+        <li>Nenhum produto cadastrado.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
